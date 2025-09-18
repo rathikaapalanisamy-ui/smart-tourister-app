@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Tourist Safety App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .app-container {
+      width: 360px;
+      height: 640px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: #2563eb;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .screen {
+      flex: 1;
+      padding: 20px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .active { display: flex; }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #1d4ed8; }
+
+    select, input {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 80%;
+    }
+
+    .id-card {
+      border: 2px solid #2563eb;
+      border-radius: 12px;
+      padding: 20px;
+      width: 80%;
+      text-align: left;
+    }
+
+    .qr {
+      width: 120px;
+      height: 120px;
+      background: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px auto;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">Smart Tourist Safety</div>
+
+    <!-- Screen 1: Welcome -->
+    <div id="screen1" class="screen active">
+      <h2>Welcome Tourist</h2>
+      <p>Select Language:</p>
+      <select>
+        <option>English</option>
+        <option>हिन्दी</option>
+        <option>தமிழ்</option>
+        <option>తెలుగు</option>
+        <option>বাংলা</option>
+        <option>मराठी</option>
+        <option>ગુજરાતી</option>
+        <option>ಕನ್ನಡ</option>
+        <option>മലയാളം</option>
+        <option>ଓଡ଼ିଆ</option>
+        <option>ਪੰਜਾਬੀ</option>
+      </select>
+      <button onclick="nextScreen(2)">Get Started</button>
+    </div>
+
+    <!-- Screen 2: KYC Upload -->
+    <div id="screen2" class="screen">
+      <h2>KYC Verification</h2>
+      <p>Upload Aadhaar / Passport</p>
+      <input type="file" accept="image/*">
+      <button onclick="nextScreen(3)">Submit</button>
+    </div>
+
+    <!-- Screen 3: Digital ID -->
+    <div id="screen3" class="screen">
+      <h2>Your Digital Tourist ID</h2>
+      <div class="id-card">
+        <p><b>Name:</b> Tourist User</p>
+        <p><b>Trip Validity:</b> 18-Sep-2025 → 30-Sep-2025</p>
+        <div class="qr">[ QR CODE ]</div>
+      </div>
+      <button onclick="alert('Proceeding to Dashboard...')">Continue</button>
+    </div>
+
+  </div>
+
+  <script>
+    function nextScreen(num) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen' + num).classList.add('active');
+    }
+  </script>
+</body>
+</html>
